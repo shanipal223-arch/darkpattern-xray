@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: darkpattern-xray
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false

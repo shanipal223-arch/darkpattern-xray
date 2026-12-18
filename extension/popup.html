@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarkPattern X-Ray</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <div>
+          <h1>DarkPattern X-Ray</h1>
+          <p class="subtitle" id="hostLabel">Scanning active tab…</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="pauseBtn" class="ghost-btn" title="Pause on this site">⏸</button>
+        <button id="rescanBtn" class="icon-btn" title="Re-scan page">↻ Scan</button>
+      </div>
+    </header>
+
+    <section class="score-card">
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 100 100">
+          <circle class="gauge-track" cx="50" cy="50" r="40" />
+          <circle class="gauge-fill" id="gaugeFill" cx="50" cy="50" r="40" />
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-value" id="scoreValue">--</span>
+          <span class="gauge-unit">/ 100</span>
+        </div>
+      </div>
+      <div class="score-info">
+        <span class="grade-pill" id="gradeLabel">Ready</span>
+        <p class="score-meta" id="scoreMeta">Click Scan or toggle X-Ray to inspect this page.</p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label class="toggle-card">
+        <div>
+          <strong>X-Ray Overlays</strong>
+          <span>Highlight traps in-page</span>
+        </div>
+        <input type="checkbox" id="xrayToggle" />
+        <span class="slider"></span>
+      </label>
+
+      <label class="toggle-card honest-card">
+        <div>
+          <strong>Honest Mode</strong>
+          <span>Neutralize manipulation</span>
+        </div>
+        <input type="checkbox" id="honestToggle" />
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="action-row">
+      <button id="aiAuditBtn" class="action-btn">🤖 AI Fine-Print</button>
+      <button id="exportHtmlBtn" class="action-btn">📄 Audit Report</button>
+      <button id="exportJsonBtn" class="action-btn">{ } JSON</button>
+    </section>
+
+    <section class="price-alert hidden" id="priceAlert"></section>
+    <section class="behavioral-box hidden" id="behavioralBox"></section>
+    <section class="ai-box hidden" id="aiBox"></section>
+
+    <section class="findings-section">
+      <div class="section-head">
+        <h2>Detected Tactics</h2>
+        <span class="count-badge" id="findingCount">0</span>
+      </div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+  </div>
+
+  <script src="report.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

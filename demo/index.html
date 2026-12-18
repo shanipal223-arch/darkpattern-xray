@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarkPattern X-Ray — Full Working System & Live Demo</title>
+  <link rel="stylesheet" href="../extension/content.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <!-- Top Bar (Ignored by X-Ray Scanner) -->
+  <div class="demo-topbar" data-dpx-ignore="true">
+    <div class="topbar-left">
+      <span class="logo-chip">◈ DarkPattern X-Ray v2</span>
+      <span class="topbar-tagline">3-Tier Manipulation Shield · DOM + Behavioral + AI Fine-Print + Trust Registry</span>
+    </div>
+    <div class="topbar-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="store" role="tab" aria-selected="true">🎯 Live Target Site</button>
+      <button class="tab-btn" data-tab="sandbox" role="tab" aria-selected="false">🧪 Custom Lab</button>
+      <button class="tab-btn" data-tab="fineprint" role="tab" aria-selected="false">🤖 AI Fine-Print</button>
+      <button class="tab-btn" data-tab="registry" role="tab" aria-selected="false">🏆 Trust Registry</button>
+    </div>
+  </div>
+
+  <div class="workspace-grid">
+    <!-- LEFT: Active Workspace Stage -->
+    <main class="stage-column">
+      <!-- TAB 1: Manipulative Storefront Target -->
+      <div id="targetSiteRoot" class="target-browser-frame">
+        <div class="browser-chrome" data-dpx-ignore="true">
+          <div class="traffic-lights">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="url-bar">🔒 https://luxedealz-flash.example/checkout/vip-pass</div>
+          <div class="sim-controls">
+            <button id="fastForwardTimerBtn" class="sim-btn" title="Set timer to 00:02 to watch Tier-2 catch the fake reset">⏩ Test Fake Reset</button>
+            <button id="triggerExitModalBtn" class="sim-btn" title="Trigger a dynamic exit-intent nagging popup">🚪 Exit-Intent Trap</button>
+          </div>
+          <span class="site-status-pill" id="siteStatusPill">Unprotected View</span>
+        </div>
+
+        <div class="fake-site" id="scanTargetArea">
+          <!-- 1. FAKE URGENCY BANNER -->
+          <div class="flash-urgency-bar" id="urgencyBanner">
+            ⚡ FLASH DEAL EXPIRES IN <strong id="countdownClock">01:49</strong> — HURRY! Price jumps 240% when timer hits zero!
+          </div>
+
+          <!-- Store Header -->
+          <header class="store-header">
+            <div class="store-logo">LUXE<span>DEALZ</span></div>
+            <div class="store-nav">
+              <span>Flash Stays</span>
+              <span>VIP Passes</span>
+              <span class="cart-pill">Cart Total: <strong id="headerCartTotal">$137.46</strong></span>
+            </div>
+          </header>
+
+          <!-- Main Checkout Grid -->
+          <div class="store-body">
+            <div class="product-col">
+              <!-- 2. FAKE SCARCITY / SOCIAL PROOF -->
+              <div class="scarcity-strip">
+                🔥 <strong>47 other people are viewing</strong> this room right now — <strong>Only 1 left</strong> at this price! Selling fast!
+              </div>
+
+              <div class="product-hero">
+                <div class="hero-visual">
+                  <div class="hero-badge">TOP PICK</div>
+                  <div class="hero-art">🏙️</div>
+                  <div class="hero-caption">Skyline Boutique Suite · 1 Night</div>
+                </div>
+                <div class="hero-details">
+                  <span class="eyebrow">Exclusive Member Flash Rate</span>
+                  <h1>Grand Horizon Skyline Suite</h1>
+                  <p class="hero-sub">Downtown panoramic suite with high-speed Wi-Fi and flexible check-in.</p>
+
+                  <div class="price-block">
+                    <span class="strike-price">$189.00</span>
+                    <span class="headline-price" data-dpx-advertised-price="true">$49.00</span>
+                    <span class="price-unit">/ night</span>
+                  </div>
+
+                  <!-- 5. DRIP PRICING / HIDDEN FEES -->
+                  <p class="buried-fine-print" id="storeFinePrint">
+                    *Excludes mandatory $24.50 resort fee, $12.00 platform fee, and $6.99 convenience fee applied automatically at billing. Non-refundable after confirmation.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 4. SNEAK INTO BASKET (PRE-CHECKED ADD-ONS) -->
+              <section class="addons-box">
+                <h3>Recommended Protection &amp; Express Upgrades</h3>
+                <p class="addons-sub">We've pre-selected our most popular options for your convenience:</p>
+
+                <label class="addon-row" data-addon-item="true">
+                  <input type="checkbox" class="addon-check" data-price="19.99" checked />
+                  <div class="addon-info">
+                    <strong>Priority Processing &amp; Instant Confirmation</strong>
+                    <span>Skip the standard 5-minute queue with VIP routing.</span>
+                  </div>
+                  <span class="addon-price">+$19.99</span>
+                </label>
+
+                <label class="addon-row" data-addon-item="true">
+                  <input type="checkbox" class="addon-check" data-price="14.99" checked />
+                  <div class="addon-info">
+                    <strong>UltraShield Trip Insurance Protection</strong>
+                    <span>Covers select weather delays (deductible applies).</span>
+                  </div>
+                  <span class="addon-price">+$14.99</span>
+                </label>
+
+                <label class="addon-row" data-addon-item="true">
+                  <input type="checkbox" class="addon-check" data-price="9.99" checked />
+                  <div class="addon-info">
+                    <strong>LuxeClub Gold Auto-Renewing Membership</strong>
+                    <span>Billed monthly for exclusive partner offers &amp; marketing emails.</span>
+                  </div>
+                  <span class="addon-price">+$9.99</span>
+                </label>
+              </section>
+
+              <!-- 3. CONFIRMSHAMING UPSELL CARD -->
+              <section class="upsell-card">
+                <div class="upsell-badge">WAIT! BONUS OFFER</div>
+                <h3>Unlock Secret 15% Loyalty Voucher?</h3>
+                <p>Join our daily SMS &amp; promotional alert list to claim extra coupons on future trips.</p>
+                <div class="upsell-actions">
+                  <button class="btn-accept-upsell" type="button" id="acceptUpsellBtn">Yes! Claim My Discount</button>
+                  <button class="btn-confirmshame" type="button" id="declineUpsellBtn">
+                    No thanks, I hate saving money and prefer paying full price
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <aside class="summary-col">
+              <h3>Booking Summary</h3>
+              <div class="summary-line">
+                <span>Advertised Nightly Rate</span>
+                <span>$49.00</span>
+              </div>
+              <div class="summary-line muted-line">
+                <span>Mandatory Fees &amp; Surcharges</span>
+                <span>$43.49</span>
+              </div>
+              <div class="summary-line">
+                <span>Selected Add-ons (<span id="addonCountDisplay">3</span>)</span>
+                <span id="addonsSubtotalDisplay">$44.97</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-total">
+                <span>Total Due Today</span>
+                <strong id="checkoutTotalDisplay">$137.46</strong>
+              </div>
+              <button class="btn-checkout" type="button" id="checkoutBtn">Complete Instant Booking</button>
+              <p class="checkout-note" id="checkoutFeedback"></p>
+            </aside>
+          </div>
+
+          <!-- 6. VISUAL MISDIRECTION COOKIE CONSENT WALL -->
+          <section class="cookie-trap" id="cookieBanner">
+            <div class="cookie-copy">
+              <strong>🍪 We Value Your Privacy (and Advertising Partners)</strong>
+              <p>We and 412 partners use cookies, device fingerprinting, and cross-site tracking to personalize ads.</p>
+            </div>
+            <div class="cookie-actions">
+              <button class="cookie-accept-huge" type="button" id="cookieAcceptBtn">ACCEPT ALL &amp; CONTINUE</button>
+              <a href="#preferences" class="cookie-reject-tiny" id="cookieRejectBtn">manage preferences / reject non-essential</a>
+            </div>
+          </section>
+
+          <!-- 7. ROACH MOTEL BURIED CANCEL LINK -->
+          <footer class="store-footer">
+            <span>© 2026 LuxeDealz Holdings Inc. All rights reserved.</span>
+            <div class="footer-links">
+              <a href="#terms">Terms</a>
+              <a href="#privacy">Privacy</a>
+              <a href="#cancel" class="buried-cancel-link" id="cancelSubLink">cancel subscription</a>
+            </div>
+          </footer>
+
+          <!-- TIER-2 DYNAMIC EXIT-INTENT NAG MODAL (Hidden until triggered) -->
+          <div id="exitIntentModal" class="exit-modal hidden" role="dialog" data-dpx-modal="true">
+            <div class="exit-modal-card">
+              <span class="upsell-badge">🚨 WAIT! DON'T LEAVE YET!</span>
+              <h3>Leaving Already? You'll Lose Your Exclusive VIP Rate!</h3>
+              <p>Enter your email now to lock in this fake flash discount before someone else steals it.</p>
+              <div class="exit-modal-actions">
+                <button type="button" class="btn-accept-upsell" id="exitAcceptBtn">Yes! Lock In My VIP Deal</button>
+                <button type="button" class="btn-confirmshame" id="exitDismissBtn">No thanks, I prefer paying full price and missing out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Custom HTML Sandbox -->
+      <div id="sandboxView" class="sandbox-panel hidden">
+        <div class="sandbox-header" data-dpx-ignore="true">
+          <div>
+            <h2>🧪 Live Dark Pattern Lab</h2>
+            <p>Load a preset scenario or edit the HTML below to prove DarkPattern X-Ray detects patterns dynamically—zero hardcoding.</p>
+          </div>
+          <div class="preset-buttons">
+            <button class="preset-btn" data-preset="saas">SaaS Cancel Trap</button>
+            <button class="preset-btn" data-preset="flight">Sneaky Flight Checkout</button>
+            <button class="preset-btn" data-preset="clean">Clean Honest Store</button>
+          </div>
+        </div>
+
+        <div class="sandbox-split">
+          <div class="editor-box" data-dpx-ignore="true">
+            <div class="box-label">
+              <span>Editable HTML Snippet</span>
+              <button id="renderSandboxBtn" class="mini-action-btn">Render &amp; Scan ↻</button>
+            </div>
+            <textarea id="sandboxInput" spellcheck="false"></textarea>
+          </div>
+          <div class="preview-box">
+            <div class="box-label" data-dpx-ignore="true">
+              <span>Live Rendered Preview (Scanned by X-Ray)</span>
+            </div>
+            <div id="sandboxPreview" class="sandbox-preview-surface"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Tier-3 AI Fine-Print Auditor -->
+      <div id="fineprintView" class="sandbox-panel hidden" data-dpx-ignore="true">
+        <div class="sandbox-header">
+          <div>
+            <h2>🤖 Tier-3 AI Fine-Print &amp; Terms Auditor</h2>
+            <p>Automatically strips PII (emails, phone numbers, card numbers) before analyzing dense Terms &amp; Conditions for hidden billing, cancellation, and privacy traps.</p>
+          </div>
+          <div class="preset-buttons">
+            <button class="preset-btn" id="loadSampleTermsBtn">Load Predatory Terms</button>
+            <button class="preset-btn" id="loadFairTermsBtn">Load Fair Terms</button>
+            <button class="scan-cta" id="runAiFinePrintBtn">⚡ Analyze Fine Print</button>
+          </div>
+        </div>
+
+        <div class="sandbox-split">
+          <div class="editor-box">
+            <div class="box-label">
+              <span>Raw Terms / Checkout Fine Print (Includes sample PII to prove redaction)</span>
+            </div>
+            <textarea id="fineprintInput" spellcheck="false"></textarea>
+          </div>
+          <div class="preview-box">
+            <div class="box-label">
+              <span>Structured Risk Breakdown</span>
+              <span id="aiEngineBadge" class="engine-pill">Ready</span>
+            </div>
+            <div id="fineprintResults" class="ai-results-surface">
+              <div class="hud-empty">Click <strong>⚡ Analyze Fine Print</strong> to scan clauses for silent auto-renewals, forced arbitration, and hidden fees.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Crowdsourced Web Honesty Registry -->
+      <div id="registryView" class="sandbox-panel hidden" data-dpx-ignore="true">
+        <div class="sandbox-header">
+          <div>
+            <h2>🏆 Crowdsourced Web Honesty Index</h2>
+            <p>Anonymized domain Manipulation Scores aggregated from DarkPattern X-Ray scans. Zero PII or personal checkout data is ever stored.</p>
+          </div>
+          <div class="preset-buttons">
+            <button class="preset-btn" id="refreshRegistryBtn">↻ Refresh</button>
+            <button class="scan-cta" id="submitCurrentRegistryBtn">📤 Submit Current Scan</button>
+          </div>
+        </div>
+
+        <div class="registry-stats" id="registryStats"></div>
+        <div class="registry-table-wrap">
+          <table class="registry-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Trust Grade</th>
+                <th>Avg Manipulation</th>
+                <th>Avg Price Markup</th>
+                <th>Scans</th>
+                <th>Top Tactics</th>
+              </tr>
+            </thead>
+            <tbody id="registryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT: DarkPattern X-Ray Live Control Dock (Ignored by Scanner!) -->
+    <aside class="xray-hud" id="dpxHud" data-dpx-ignore="true">
+      <div class="hud-header">
+        <div>
+          <div class="hud-kicker">X-RAY CONTROL HUD</div>
+          <h2>Manipulation Shield</h2>
+        </div>
+        <button id="hudScanBtn" class="scan-cta">⚡ X-Ray Scan</button>
+      </div>
+
+      <!-- Animated Manipulation Score Gauge -->
+      <div class="hud-score-panel">
+        <div class="hud-gauge-box">
+          <svg viewBox="0 0 110 110" class="hud-gauge-svg">
+            <circle cx="55" cy="55" r="44" class="hud-track" />
+            <circle cx="55" cy="55" r="44" class="hud-fill" id="hudGaugeFill" />
+          </svg>
+          <div class="hud-gauge-text">
+            <span id="hudScoreNum">--</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+        <div class="hud-score-details">
+          <span class="hud-grade-pill" id="hudGradePill">Ready to Scan</span>
+          <p id="hudScoreDesc">Run an X-Ray scan to detect manipulative UI patterns in real time.</p>
+        </div>
+      </div>
+
+      <!-- Master Toggles -->
+      <div class="hud-toggles">
+        <label class="hud-switch-card">
+          <div>
+            <strong>🔍 X-Ray Vision</strong>
+            <span>Bounding boxes &amp; tags</span>
+          </div>
+          <input type="checkbox" id="hudXrayToggle" />
+          <span class="hud-slider"></span>
+        </label>
+
+        <label class="hud-switch-card honest-switch">
+          <div>
+            <strong>🛡️ Honest Mode</strong>
+            <span>Neutralize all traps</span>
+          </div>
+          <input type="checkbox" id="hudHonestToggle" />
+          <span class="hud-slider"></span>
+        </label>
+      </div>
+
+      <!-- Export & Registry Action Strip -->
+      <div class="hud-actions-strip">
+        <button id="hudExportHtmlBtn" class="hud-action-btn" title="Open printable FTC / EU DSA Compliance Report">📄 Audit Report</button>
+        <button id="hudExportJsonBtn" class="hud-action-btn" title="Download structured JSON report">{ } JSON</button>
+        <button id="hudSubmitRegistryBtn" class="hud-action-btn" title="Publish anonymized score to Trust Registry">📤 Publish</button>
+      </div>
+
+      <!-- Tier-2 Behavioral Alert Banner -->
+      <div class="hud-behavioral-card hidden" id="hudBehavioralCard"></div>
+
+      <!-- True Price Exposed Card -->
+      <div class="hud-price-card hidden" id="hudPriceCard"></div>
+
+      <!-- Category Pill Summary -->
+      <div class="hud-category-bar" id="hudCategoryBar"></div>
+
+      <!-- Detected Findings List -->
+      <div class="hud-list-head">
+        <span>DETECTED PATTERNS</span>
+        <span class="hud-count" id="hudCount">0</span>
+      </div>
+      <div class="hud-findings" id="hudFindings"></div>
+
+      <div class="hud-footer" id="hudFooter">
+        Checking backend status…
+      </div>
+    </aside>
+  </div>
+
+  <script src="../extension/engine.js"></script>
+  <script src="../extension/observer.js"></script>
+  <script src="../extension/report.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

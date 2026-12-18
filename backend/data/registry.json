@@ -1,0 +1,67 @@
+[
+  {
+    "domain": "luxedealz-flash.example",
+    "avgScore": 95,
+    "totalScans": 42,
+    "avgMarkupPercent": 180,
+    "topTactics": [
+      "Fake Urgency",
+      "Sneak into Basket",
+      "Hidden Fees",
+      "Confirmshaming"
+    ],
+    "lastUpdated": "2026-12-15T18:00:00.000Z"
+  },
+  {
+    "domain": "skyhopper-air.example",
+    "avgScore": 84,
+    "totalScans": 31,
+    "avgMarkupPercent": 115,
+    "topTactics": [
+      "Hidden Fees",
+      "Sneak into Basket",
+      "Fake Scarcity"
+    ],
+    "lastUpdated": "2026-12-15T17:15:00.000Z"
+  },
+  {
+    "domain": "megastream-vip.example",
+    "avgScore": 76,
+    "totalScans": 19,
+    "avgMarkupPercent": 45,
+    "topTactics": [
+      "Roach Motel",
+      "Confirmshaming",
+      "Auto-Renewal"
+    ],
+    "lastUpdated": "2026-12-15T16:40:00.000Z"
+  },
+  {
+    "domain": "cloudsuite-pro.example",
+    "avgScore": 68,
+    "totalScans": 24,
+    "avgMarkupPercent": 62,
+    "topTactics": [
+      "Fake Urgency",
+      "Roach Motel",
+      "Pre-Checked Add-On"
+    ],
+    "lastUpdated": "2026-12-15T15:20:00.000Z"
+  },
+  {
+    "domain": "openbooks-org.example",
+    "avgScore": 8,
+    "totalScans": 18,
+    "avgMarkupPercent": 0,
+    "topTactics": [],
+    "lastUpdated": "2026-12-15T14:10:00.000Z"
+  },
+  {
+    "domain": "fairgoods-store.example",
+    "avgScore": 0,
+    "totalScans": 27,
+    "avgMarkupPercent": 0,
+    "topTactics": [],
+    "lastUpdated": "2026-12-15T13:05:00.000Z"
+  }
+]

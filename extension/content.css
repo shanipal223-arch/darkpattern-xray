@@ -1,0 +1,258 @@
+/* DarkPattern X-Ray — In-Page X-Ray Overlays & Honest Mode Transformations */
+
+.dpx-rel-anchor {
+  position: relative !important;
+}
+
+.dpx-xray-target {
+  outline: 2px dashed var(--dpx-color, #ff4d6d) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dpx-color, #ff4d6d) 16%, transparent) !important;
+  border-radius: 6px;
+  transition: outline-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.dpx-xray-badge {
+  position: absolute !important;
+  top: -12px !important;
+  right: -6px !important;
+  z-index: 2147483600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: #0d1117 !important;
+  color: #f8fafc !important;
+  border: 1.5px solid var(--dpx-color, #ff4d6d) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  pointer-events: auto !important;
+  cursor: help !important;
+}
+
+.dpx-badge-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--dpx-color, #ff4d6d) !important;
+  box-shadow: 0 0 6px var(--dpx-color, #ff4d6d) !important;
+  flex-shrink: 0 !important;
+}
+
+@keyframes dpxPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.85), 0 0 0 4px rgba(0, 245, 212, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(0, 245, 212, 0), 0 0 0 4px rgba(0, 245, 212, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 245, 212, 0), 0 0 0 4px rgba(0, 245, 212, 0.18);
+  }
+}
+
+.dpx-focus-pulse {
+  animation: dpxPulseRing 0.9s ease-out 2 !important;
+}
+
+/* Honest Mode Neutralization Styles */
+
+.dpx-honest-muted {
+  opacity: 0.38 !important;
+  filter: grayscale(0.85) !important;
+  text-decoration: line-through !important;
+  animation: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.dpx-honest-rewritten {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1.5px solid #06d6a0 !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-style: normal !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 2px 8px rgba(6, 214, 160, 0.16) !important;
+}
+
+.dpx-inline-pill {
+  display: inline-block !important;
+  background: #06d6a0 !important;
+  color: #042f2e !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+.dpx-honest-unchecked {
+  background: rgba(6, 214, 160, 0.08) !important;
+  border-color: #06d6a0 !important;
+  transition: all 0.25s ease !important;
+}
+
+.dpx-honest-fee-exposed {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #7c2d12 !important;
+  background: #fff7ed !important;
+  border: 1.5px solid #fb923c !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+.dpx-honest-promoted-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 11px 20px !important;
+  color: #0f172a !important;
+  background: #e2e8f0 !important;
+  border: 2px solid #06d6a0 !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(6, 214, 160, 0.2) !important;
+  cursor: pointer !important;
+}
+
+.dpx-honest-exit-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 8px 16px !important;
+  color: #ffffff !important;
+  background: #0f172a !important;
+  border: 2px solid #06d6a0 !important;
+  border-radius: 8px !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(6, 214, 160, 0.25) !important;
+}
+
+.dpx-neutral-note {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin: 4px 0 4px 6px !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: #042f2e !important;
+  color: #5eead4 !important;
+  border: 1px solid #06d6a0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  vertical-align: middle !important;
+}
+
+.dpx-true-price-banner {
+  margin: 10px 0 12px !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #0b132b, #111827) !important;
+  border: 1.5px solid #06d6a0 !important;
+  color: #f8fafc !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+.dpx-tp-head {
+  font-weight: 800 !important;
+  color: #06d6a0 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  margin-bottom: 6px !important;
+}
+
+.dpx-tp-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  padding: 2px 0 !important;
+  color: #cbd5e1 !important;
+}
+
+.dpx-tp-warn strong {
+  color: #fb923c !important;
+}
+
+.dpx-tp-good strong {
+  color: #34d399 !important;
+}
+
+.dpx-tp-total {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  margin-top: 6px !important;
+  padding-top: 6px !important;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18) !important;
+  font-size: 14px !important;
+  color: #ffffff !important;
+}
+
+.dpx-tp-total strong {
+  color: #06d6a0 !important;
+  font-size: 16px !important;
+}
+
+.dpx-tp-was {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  text-decoration: line-through !important;
+  margin-left: 6px !important;
+}
+
+/* Laser X-Ray Scan Beam */
+.dpx-scan-beam {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100vw !important;
+  height: 5px !important;
+  background: linear-gradient(90deg, transparent, #00f5d4, #00bbf9, #00f5d4, transparent) !important;
+  box-shadow: 0 0 24px 6px rgba(0, 245, 212, 0.65) !important;
+  z-index: 2147483645 !important;
+  pointer-events: none !important;
+  animation: dpxScanSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes dpxScanSweep {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
